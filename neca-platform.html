@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>New Era Christian Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --navy:#0B2545;
+  --navy2:#133A6B;
+  --gold:#C89A2E;
+  --gold2:#E8B84B;
+  --gold3:#FFF0C0;
+  --cream:#FAFAF7;
+  --white:#FFFFFF;
+  --slate:#3D4F63;
+  --muted:#7A8FA6;
+  --border:#DDE3EA;
+  --green:#1A6B3C;
+  --red:#9B1C1C;
+  --light:#F0F4F9;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--navy);}
+
+/* ══ UTILITIES ══ */
+.hidden{display:none!important;}
+.serif{font-family:'Cormorant Garamond',serif;}
+.gold{color:var(--gold);}
+.btn{display:inline-block;padding:12px 28px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Inter',sans-serif;text-decoration:none;}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:var(--gold2);}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold);}
+.btn-outline:hover{background:var(--gold);color:var(--navy);}
+.btn-navy{background:var(--navy);color:white;}
+.btn-navy:hover{background:var(--navy2);}
+.btn-sm{padding:8px 18px;font-size:13px;}
+.btn-block{display:block;width:100%;text-align:center;}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;}
+.tag-green{background:#D1FAE5;color:#065F46;}
+.tag-red{background:#FEE2E2;color:#991B1B;}
+.tag-gold{background:#FEF3C7;color:#92400E;}
+.tag-blue{background:#DBEAFE;color:#1E40AF;}
+
+/* ══ TOPBAR ══ */
+#topbar{background:var(--navy);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.3);}
+.logo-wrap{display:flex;align-items:center;gap:14px;cursor:pointer;}
+.logo-emblem{width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--navy);font-weight:700;flex-shrink:0;}
+.logo-text h1{font-family:'Cormorant Garamond',serif;font-size:17px;color:white;line-height:1.2;letter-spacing:.02em;}
+.logo-text p{font-size:10px;color:var(--gold2);text-transform:uppercase;letter-spacing:.14em;}
+nav{display:flex;align-items:center;gap:6px;}
+.nav-link{color:rgba(255,255,255,.75);font-size:13px;font-weight:500;padding:8px 14px;border-radius:5px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{color:white;background:rgba(255,255,255,.1);}
+.nav-divider{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px;}
+.login-btn-wrap{display:flex;gap:8px;}
+
+/* ══ SCREENS ══ */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ══ HERO ══ */
+#hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1a4a7a 100%);min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 5% 60px;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold2);margin-bottom:20px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,80px);color:white;line-height:1.08;margin-bottom:24px;max-width:900px;}
+.hero-title em{color:var(--gold2);font-style:normal;}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.7);max-width:560px;line-height:1.8;margin-bottom:40px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.hero-stats{display:flex;gap:40px;margin-top:64px;flex-wrap:wrap;justify-content:center;}
+.hero-stat{text-align:center;}
+.hero-stat .num{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold2);line-height:1;}
+.hero-stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5);margin-top:6px;}
+
+/* ══ SECTION COMMONS ══ */
+.section{padding:80px 5%;}
+.section-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);line-height:1.15;margin-bottom:16px;}
+.section-sub{font-size:15px;color:var(--slate);line-height:1.8;max-width:600px;}
+.section-header{margin-bottom:48px;}
+
+/* ══ ABOUT ══ */
+#about{background:white;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-image{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:12px;height:380px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.about-image-inner{text-align:center;color:white;}
+.about-image-inner .big-cross{font-size:80px;opacity:.3;}
+.about-image-inner p{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold2);margin-top:16px;font-style:italic;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+.value-card{background:var(--light);border-radius:8px;padding:18px;border-left:3px solid var(--gold);}
+.value-card h4{font-size:14px;font-weight:600;margin-bottom:4px;}
+.value-card p{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ══ PROGRAMS ══ */
+#programs{background:var(--cream);}
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.prog-card{background:white;border-radius:12px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-top:4px solid var(--gold);transition:transform .2s,box-shadow .2s;}
+.prog-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.prog-icon{font-size:36px;margin-bottom:16px;}
+.prog-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:8px;}
+.prog-card p{font-size:13px;color:var(--slate);line-height:1.7;}
+.prog-card .prog-age{font-size:11px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-top:12px;}
+
+/* ══ GALLERY ══ */
+#gallery{background:var(--navy);}
+#gallery .section-title{color:white;}
+#gallery .section-eyebrow{color:var(--gold2);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:12px;}
+.gal-item{border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:rgba(255,255,255,.15);background:var(--navy2);transition:transform .2s;}
+.gal-item:hover{transform:scale(1.02);}
+.gal-item.big{grid-column:span 2;grid-row:span 2;font-size:70px;}
+.gal-item.bg1{background:linear-gradient(135deg,#1a3a5c,#0b2545);}
+.gal-item.bg2{background:linear-gradient(135deg,#2d4a22,#1a3a12);}
+.gal-item.bg3{background:linear-gradient(135deg,#4a2d00,#2d1a00);}
+.gal-item.bg4{background:linear-gradient(135deg,#2d1a4a,#1a0d2d);}
+.gal-item.bg5{background:linear-gradient(135deg,#00404a,#002d35);}
+.gal-caption{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(255,255,255,.5);margin-top:4px;display:block;font-style:italic;}
+
+/* ══ NEWS ══ */
+#news{background:white;}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.news-card{border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:box-shadow .2s;}
+.news-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.12);}
+.news-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:48px;}
+.news-img.c1{background:linear-gradient(135deg,#e8f4ff,#c5dff8);}
+.news-img.c2{background:linear-gradient(135deg,#fff8e8,#f8e5c5);}
+.news-img.c3{background:linear-gradient(135deg,#e8fff0,#c5f8d8);}
+.news-body{padding:20px;}
+.news-date{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.news-body h3{font-family:'Cormorant Garamond',serif;font-size:18px;margin-bottom:8px;line-height:1.3;}
+.news-body p{font-size:13px;color:var(--slate);line-height:1.7;}
+
+/* ══ CONTACT BAR ══ */
+#contact-bar{background:var(--gold);padding:40px 5%;}
+.contact-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.contact-inner h2{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--navy);}
+.contact-info{display:flex;gap:32px;flex-wrap:wrap;}
+.contact-item{font-size:14px;color:var(--navy);}
+.contact-item strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.7;}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy);padding:48px 5% 28px;color:rgba(255,255,255,.6);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand h3{font-family:'Cormorant Garamond',serif;color:white;font-size:20px;margin-bottom:8px;}
+.footer-brand p{font-size:13px;line-height:1.8;margin-bottom:16px;}
+.footer-col h4{color:white;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px;cursor:pointer;transition:color .2s;}
+.footer-col a:hover{color:var(--gold2);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:10px;}
+.footer-bottom span{color:var(--gold2);}
+
+/* ══ MODAL / PORTAL OVERLAY ══ */
+#portal-overlay{position:fixed;inset:0;background:rgba(10,20,40,.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+#portal-overlay.open{display:flex;}
+.modal{background:var(--cream);border-radius:14px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.modal-header{background:var(--navy);padding:24px 28px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.modal-header h2{font-family:'Cormorant Garamond',serif;color:white;font-size:22px;}
+.modal-header p{font-size:12px;color:var(--gold2);margin-top:2px;}
+.modal-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:22px;cursor:pointer;padding:4px;line-height:1;}
+.modal-close:hover{color:white;}
+.modal-body{padding:28px;}
+
+/* Role picker */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+.role-btn{padding:16px;border-radius:10px;border:2px solid var(--border);background:white;cursor:pointer;text-align:center;transition:all .2s;}
+.role-btn:hover{border-color:var(--gold);}
+.role-btn.picked{border-color:var(--navy);background:var(--navy);color:white;}
+.role-btn .r-icon{font-size:28px;display:block;margin-bottom:6px;}
+.role-btn .r-label{font-size:13px;font-weight:600;}
+.role-btn .r-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.role-btn.picked .r-sub{color:rgba(255,255,255,.6);}
+
+/* Form fields */
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:7px;font-size:14px;font-family:'Inter',sans-serif;background:white;color:var(--navy);outline:none;transition:border-color .2s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);}
+.field textarea{resize:vertical;min-height:80px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.err-box{background:#FEF2F2;border:1px solid #FECACA;color:var(--red);font-size:13px;padding:10px 14px;border-radius:6px;margin-bottom:16px;display:none;}
+.info-box{background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-size:13px;padding:12px 14px;border-radius:6px;margin-bottom:18px;line-height:1.6;}
+.divider-text{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:12px;color:var(--muted);}
+.divider-text::before,.divider-text::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* Upload zone */
+.upload-zone{border:2px dashed var(--border);border-radius:8px;padding:28px;text-align:center;cursor:pointer;background:white;transition:all .2s;margin-bottom:14px;}
+.upload-zone:hover{border-color:var(--gold);background:#FFFBF0;}
+.upload-zone .uz-icon{font-size:32px;margin-bottom:8px;}
+.upload-zone p{font-size:13px;color:var(--slate);}
+.upload-zone span{font-size:11px;color:var(--muted);}
+.file-chip{display:flex;align-items:center;gap:10px;background:white;border:1.5px solid var(--border);border-radius:7px;padding:10px 14px;margin-bottom:12px;}
+.file-chip .fc-icon{font-size:22px;}
+.file-chip .fc-name{flex:1;font-size:13px;font-weight:500;}
+.file-chip .fc-rm{cursor:pointer;color:var(--red);font-size:16px;}
+
+/* ══ PORTAL DASHBOARD ══ */
+#dash-overlay{position:fixed;inset:0;background:var(--light);z-index:1500;display:none;flex-direction:column;}
+#dash-overlay.open{display:flex;}
+.dash-top{background:var(--navy);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;flex-shrink:0;}
+.dash-top .d-logo{font-family:'Cormorant Garamond',serif;color:white;font-size:18px;}
+.dash-top .d-logo span{color:var(--gold2);}
+.dash-user{display:flex;align-items:center;gap:12px;}
+.dash-user .u-name{font-size:13px;color:rgba(255,255,255,.8);}
+.dash-user .u-role{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:12px;background:var(--gold);color:var(--navy);}
+.dash-logout{background:none;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);padding:6px 14px;border-radius:5px;font-size:12px;cursor:pointer;transition:all .2s;}
+.dash-logout:hover{border-color:var(--gold);color:var(--gold);}
+
+.dash-body{display:flex;flex:1;overflow:hidden;}
+.dash-sidebar{width:220px;background:white;border-right:1px solid var(--border);padding:24px 0;flex-shrink:0;overflow-y:auto;}
+.sidebar-section{padding:0 16px;margin-bottom:8px;}
+.sidebar-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);padding:8px 12px 6px;}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;color:var(--slate);transition:all .2s;margin-bottom:2px;}
+.sidebar-item:hover{background:var(--light);color:var(--navy);}
+.sidebar-item.active{background:var(--navy);color:white;}
+.sidebar-item .si-icon{font-size:16px;}
+.sidebar-badge{margin-left:auto;background:var(--red);color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;}
+
+.dash-content{flex:1;overflow-y:auto;padding:32px 40px;}
+.dash-panel{display:none;}
+.dash-panel.active{display:block;}
+.panel-title{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:6px;}
+.panel-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+
+/* Stat cards */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px;}
+.stat-card{background:white;border-radius:10px;padding:20px;box-shadow:0 1px 6px rgba(0,0,0,.06);border-bottom:3px solid var(--gold);}
+.stat-card .sc-num{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--navy);line-height:1;}
+.stat-card .sc-lbl{font-size:12px;color:var(--muted);margin-top:4px;}
+
+/* Table */
+.data-table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.06);}
+.data-table th{background:var(--navy);color:white;padding:12px 16px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:left;}
+.data-table td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:#F8FBFF;}
+
+/* Application form */
+.app-card{background:white;border-radius:12px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:20px;}
+.app-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:6px;}
+.app-card p{font-size:13px;color:var(--slate);line-height:1.7;margin-bottom:20px;}
+.step-row{display:flex;gap:8px;margin-bottom:24px;}
+.step{flex:1;text-align:center;padding:8px;border-radius:6px;font-size:12px;font-weight:600;background:var(--light);color:var(--muted);}
+.step.done{background:#D1FAE5;color:#065F46;}
+.step.active{background:var(--navy);color:white;}
+
+/* Notice */
+.notice{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:1px solid #BFDBFE;border-radius:8px;padding:16px 18px;margin-bottom:20px;font-size:13px;color:#1E40AF;line-height:1.7;}
+.success-notice{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border:1px solid #6EE7B7;border-radius:10px;padding:24px;text-align:center;margin-bottom:20px;}
+.success-notice .sn-icon{font-size:48px;margin-bottom:12px;}
+.success-notice h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--green);margin-bottom:8px;}
+.success-notice p{font-size:13px;color:var(--slate);line-height:1.7;}
+.ref-pill{display:inline-block;background:var(--navy);color:var(--gold2);padding:6px 18px;border-radius:20px;font-size:13px;font-weight:600;letter-spacing:.08em;margin-top:10px;}
+
+/* Parent view */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.info-tile{background:white;border-radius:10px;padding:20px;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.info-tile h4{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;}
+.info-tile .it-val{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--navy);}
+.info-tile .it-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+
+/* Scrollbar */
+.dash-body::-webkit-scrollbar,.dash-content::-webkit-scrollbar{width:5px;}
+.dash-body::-webkit-scrollbar-thumb,.dash-content::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+@media(max-width:768px){
+  nav{display:none;}
+  .about-grid,.footer-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .gal-item.big{grid-column:span 2;}
+  .dash-sidebar{display:none;}
+  .dash-content{padding:20px;}
+  .field-row{grid-template-columns:1fr;}
+  .role-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .hero-ctas{flex-direction:column;align-items:center;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gal-item.big{grid-column:span 1;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     TOP NAVIGATION
+══════════════════════════════════ -->
+<header id="topbar">
+  <div class="logo-wrap" onclick="showPublic()">
+    <div class="logo-emblem">✝</div>
+    <div class="logo-text">
+      <h1>New Era Christian Academy</h1>
+      <p>Excellence · Faith · Service</p>
+    </div>
+  </div>
+  <nav>
+    <span class="nav-link active" onclick="scrollTo_('#about')">About</span>
+    <span class="nav-link" onclick="scrollTo_('#programs')">Programs</span>
+    <span class="nav-link" onclick="scrollTo_('#gallery')">Gallery</span>
+    <span class="nav-link" onclick="scrollTo_('#news')">News</span>
+    <span class="nav-link" onclick="scrollTo_('#contact-bar')">Contact</span>
+    <div class="nav-divider"></div>
+    <span class="nav-link" onclick="openApply()">🎓 Apply / Job</span>
+  </nav>
+  <div class="login-btn-wrap">
+    <button class="btn btn-outline btn-sm" onclick="openLogin()">Sign In</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════
+     PUBLIC WEBSITE
+══════════════════════════════════ -->
+<div id="public-site">
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Kumasi, Ghana — Est. 2005</p>
+    <h1 class="hero-title">Shaping <em>Minds,</em><br/>Building <em>Character,</em><br/>Inspiring <em>Futures</em></h1>
+    <p class="hero-sub">New Era Christian Academy provides world-class education rooted in Christian values — nurturing every child's potential from Creche through to Primary Six.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-gold" onclick="openApply()">Apply for Admission</button>
+      <button class="btn btn-outline" onclick="openLogin()">Parent & Staff Portal</button>
+      <button class="btn btn-outline" onclick="openJobApply()">Join Our Team</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">1,200+</div><div class="lbl">Students Enrolled</div></div>
+      <div class="hero-stat"><div class="num">85+</div><div class="lbl">Dedicated Staff</div></div>
+      <div class="hero-stat"><div class="num">20</div><div class="lbl">Years of Excellence</div></div>
+      <div class="hero-stat"><div class="num">P1–P6</div><div class="lbl">Primary School</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="about-image-inner">
+          <div class="big-cross">✝</div>
+          <p>"Train up a child in the way he should go"<br/>— Proverbs 22:6</p>
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">A Legacy of Christian Education in Ghana</h2>
+        <p class="section-sub">Founded in 2005, New Era Christian Academy has grown into one of the most respected academic institutions in the Kumasi region. We combine rigorous academics with spiritual formation, producing graduates who excel in every field.</p>
+        <div class="about-values">
+          <div class="value-card"><h4>🙏 Faith</h4><p>Christ-centred education guiding every lesson and activity.</p></div>
+          <div class="value-card"><h4>📚 Excellence</h4><p>High academic standards with nationally recognised results.</p></div>
+          <div class="value-card"><h4>🤝 Community</h4><p>A safe, caring environment where every child belongs.</p></div>
+          <div class="value-card"><h4>🌍 Service</h4><p>Raising leaders who give back to society and nation.</p></div>
+        </div>
+        <div style="margin-top:28px;">
+          <button class="btn btn-navy" onclick="openLogin()">Access Parent Portal →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="section" id="programs">
+    <div class="section-header">
+      <p class="section-eyebrow">Academic Programs</p>
+      <h2 class="section-title">From Creche to Primary Six</h2>
+      <p class="section-sub">Comprehensive, structured education at every stage of your child's early development.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card">
+        <div class="prog-icon">🍼</div>
+        <h3>Creche & Nursery</h3>
+        <p>A warm, nurturing environment where our youngest learners discover the world through play and guided exploration.</p>
+        <p class="prog-age">Ages 6 months – 3 years</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🎨</div>
+        <h3>Kindergarten</h3>
+        <p>Building foundational literacy, numeracy, and social skills through creative and activity-based learning.</p>
+        <p class="prog-age">Ages 3 – 6 years</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">📖</div>
+        <h3>Primary 1 – 3</h3>
+        <p>Strong early academic foundation covering English, Mathematics, Science, and Creative Arts with caring, dedicated teachers.</p>
+        <p class="prog-age">Primary 1 – 3 (Ages 6–9)</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🔬</div>
+        <h3>Primary 4 – 6</h3>
+        <p>Advanced primary learning that builds critical thinking, problem-solving, and prepares pupils for the next level of education.</p>
+        <p class="prog-age">Primary 4 – 6 (Ages 9–12)</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🏃</div>
+        <h3>Sports & Physical Education</h3>
+        <p>Encouraging healthy, active lifestyles through organised sports, physical education classes, and inter-school competitions.</p>
+        <p class="prog-age">All Levels</p>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">⛪</div>
+        <h3>Christian Formation</h3>
+        <p>Weekly chapel, scripture memorisation, and character-building programs woven throughout all levels.</p>
+        <p class="prog-age">All Levels</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="section-header">
+      <p class="section-eyebrow">Life at NECA</p>
+      <h2 class="section-title" style="color:white;">A Glimpse of Our Campus</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item big bg1">🏫<span class="gal-caption">Main Campus</span></div>
+      <div class="gal-item bg2">📚<span class="gal-caption">Library</span></div>
+      <div class="gal-item bg3">⚽<span class="gal-caption">Sports</span></div>
+      <div class="gal-item bg4">🔬<span class="gal-caption">Science Lab</span></div>
+      <div class="gal-item bg5">🎵<span class="gal-caption">Music</span></div>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,.4);margin-top:16px;text-align:center;">Photos will display here once uploaded by administration</p>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section" id="news">
+    <div class="section-header">
+      <p class="section-eyebrow">Latest News</p>
+      <h2 class="section-title">What's Happening at NECA</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img c1">🏆</div>
+        <div class="news-body">
+          <p class="news-date">June 2025</p>
+          <h3>NECA Wins Regional Science Olympiad</h3>
+          <p>Our JHS 3 team claimed first place at the Regional Science Competition, defeating 24 schools.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img c2">📅</div>
+        <div class="news-body">
+          <p class="news-date">May 2025</p>
+          <h3>2025/2026 Academic Enrolment Open</h3>
+          <p>Admissions are now open for all levels. Limited spaces available — apply early to secure your child's spot.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img c3">🎒</div>
+        <div class="news-body">
+          <p class="news-date">April 2025</p>
+          <h3>Primary 6 Graduation Ceremony</h3>
+          <p>We proudly celebrated our Primary 6 graduating class of 2025 — well done to all pupils and their families!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT BAR -->
+  <div id="contact-bar">
+    <div class="contact-inner">
+      <div>
+        <h2>Get In Touch With Us</h2>
+        <p style="font-size:14px;color:var(--navy);opacity:.7;margin-top:4px;">We're happy to answer any questions about our school.</p>
+      </div>
+      <div class="contact-info">
+        <div class="contact-item"><strong>📍 Location</strong>New Era Road, Kumasi, Ghana</div>
+        <div class="contact-item"><strong>📞 Phone</strong>+233 557 809 424</div>
+        <div class="contact-item"><strong>📧 Email</strong>info@nera@gmail.com</div>
+      </div>
+      <button class="btn btn-navy" onclick="openApply()">Enrol Now</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>New Era Christian Academy</h3>
+        <p>Providing quality, Christ-centred education in Ghana since 2005. Nurturing excellence in spirit, mind, and character.</p>
+        <span style="font-size:12px;color:var(--gold2);font-style:italic;">"Excellence · Faith · Service"</span>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a onclick="scrollTo_('#about')">About Us</a>
+        <a onclick="scrollTo_('#programs')">Our Programs</a>
+        <a onclick="scrollTo_('#gallery')">Gallery</a>
+        <a onclick="scrollTo_('#news')">News & Events</a>
+      </div>
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <a onclick="openLogin()">Parent Portal</a>
+        <a onclick="openLogin()">Staff Portal</a>
+        <a onclick="openJobApply()">Job Applications</a>
+        <a onclick="openApply()">Student Admission</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a>New Era Road, Kumasi</a>
+        <a>+233 557 809 424</a>
+        <a>info@nera@gmail.com</a>
+        <a>Mon–Fri: 7am–5pm</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 New Era Christian Academy. All rights reserved.</span>
+      <span style="color:rgba(255,255,255,.3);">Built with <span>♥</span> for education</span>
+    </div>
+  </footer>
+
+</div><!-- /public-site -->
+
+
+<!-- ══════════════════════════════════
+     LOGIN MODAL
+══════════════════════════════════ -->
+<div id="portal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>Portal Access</h2>
+        <p>New Era Christian Academy</p>
+      </div>
+      <button class="modal-close" onclick="closeLogin()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Role picker -->
+      <div id="step-role">
+        <p style="font-size:13px;color:var(--slate);margin-bottom:16px;">Who are you signing in as?</p>
+        <div class="role-grid">
+          <div class="role-btn" onclick="pickRole('parent',this)">
+            <span class="r-icon">👨‍👩‍👧</span>
+            <span class="r-label">Parent</span>
+            <span class="r-sub">View child's progress</span>
+          </div>
+          <div class="role-btn" onclick="pickRole('teacher',this)">
+            <span class="r-icon">👩‍🏫</span>
+            <span class="r-label">Teacher</span>
+            <span class="r-sub">Staff access</span>
+          </div>
+          <div class="role-btn" onclick="pickRole('worker',this)">
+            <span class="r-icon">👷</span>
+            <span class="r-label">Worker</span>
+            <span class="r-sub">Non-teaching staff</span>
+          </div>
+          <div class="role-btn" onclick="pickRole('admin',this)">
+            <span class="r-icon">🔐</span>
+            <span class="r-label">Admin</span>
+            <span class="r-sub">Full access</span>
+          </div>
+        </div>
+        <div id="login-err" class="err-box">Incorrect ID or password. Please try again.</div>
+        <div class="field"><label>Full Name</label><input type="text" id="l-name" placeholder="Your full name"/></div>
+        <div class="field"><label>Staff / Parent ID</label><input type="text" id="l-id" placeholder="e.g. NECA-P-001"/></div>
+        <div class="field"><label>Password</label><input type="password" id="l-pass" placeholder="Enter your password"/></div>
+        <button class="btn btn-gold btn-block" onclick="doLogin()" style="margin-bottom:12px;">Sign In →</button>
+        <div class="divider-text">or</div>
+        <button class="btn btn-block" style="background:var(--light);color:var(--slate);" onclick="openJobApply()">Apply for a Teaching Job Instead</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">Forgot credentials? Contact the school office: <strong>+233 557 809 424</strong></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     JOB / ADMISSION APPLICATION MODAL
+══════════════════════════════════ -->
+<div id="apply-overlay" style="position:fixed;inset:0;background:rgba(10,20,40,.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <div id="apply-modal-header">
+        <h2>Job Application</h2>
+        <p>New Era Christian Academy — Open Positions</p>
+      </div>
+      <button class="modal-close" onclick="closeApply()">✕</button>
+    </div>
+    <div class="modal-body" id="apply-modal-body">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     DASHBOARD (logged-in portal)
+══════════════════════════════════ -->
+<div id="dash-overlay">
+  <div class="dash-top">
+    <div class="d-logo">NECA <span>Portal</span></div>
+    <div class="dash-user">
+      <span class="u-name" id="d-uname">User</span>
+      <span class="u-role" id="d-urole">Role</span>
+      <button class="dash-logout" onclick="doLogout()">Log Out</button>
+    </div>
+  </div>
+  <div class="dash-body">
+
+    <!-- SIDEBAR -->
+    <div class="dash-sidebar" id="dash-sidebar">
+      <!-- filled by JS based on role -->
+    </div>
+
+    <!-- PANELS -->
+    <div class="dash-content" id="dash-content">
+      <!-- filled by JS -->
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+// ══ STATE ══
+let currentRole = '';
+let currentUser = '';
+let applyMode = 'job'; // 'job' or 'admission'
+let applications = [];
+let admissions = [];
+
+// Demo credentials
+const CREDS = {
+  parent:  {id:'NECA-P-001', pass:'parent123'},
+  teacher: {id:'NECA-T-001', pass:'teacher123'},
+  worker:  {id:'NECA-W-001', pass:'worker123'},
+  admin:   {id:'NECA-ADMIN', pass:'admin2025'},
+};
+
+// ══ NAVIGATION ══
+function scrollTo_(id){
+  document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+}
+function showPublic(){
+  document.getElementById('dash-overlay').classList.remove('open');
+  document.getElementById('public-site').style.display='block';
+}
+
+// ══ LOGIN MODAL ══
+function openLogin(){
+  document.getElementById('portal-overlay').classList.add('open');
+}
+function closeLogin(){
+  document.getElementById('portal-overlay').classList.remove('open');
+}
+function pickRole(role, el){
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('picked'));
+  el.classList.add('picked');
+  document.getElementById('l-id').placeholder =
+    role==='admin'?'NECA-ADMIN':`e.g. NECA-${role[0].toUpperCase()}-001`;
+}
+function doLogin(){
+  const name = document.getElementById('l-name').value.trim();
+  const id   = document.getElementById('l-id').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  const err  = document.getElementById('login-err');
+  if(!currentRole){alert('Please select your role.');return;}
+  const cred = CREDS[currentRole];
+  if(!name || id!==cred.id || pass!==cred.pass){
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+  currentUser = name;
+  closeLogin();
+  openDashboard();
+}
+function doLogout(){
+  currentRole=''; currentUser='';
+  document.getElementById('dash-overlay').classList.remove('open');
+  document.getElementById('public-site').style.display='block';
+}
+
+// ══ APPLY MODAL ══
+function openJobApply(){applyMode='job'; openApplyModal();}
+function openApply(){applyMode='admission'; openApplyModal();}
+function closeApply(){document.getElementById('apply-overlay').style.display='none';}
+function openApplyModal(){
+  document.getElementById('apply-overlay').style.display='flex';
+  if(applyMode==='job') renderJobForm();
+  else renderAdmissionForm();
+}
+function renderJobForm(){
+  document.getElementById('apply-modal-header').innerHTML=`<h2>Teaching Job Application</h2><p>New Era Christian Academy — Join Our Team</p>`;
+  document.getElementById('apply-modal-body').innerHTML=`
+    <div class="notice">📋 Fill in all required fields. Your application will be reviewed by our HR Administrator. You will be contacted within <strong>5–10 working days</strong> regarding vacancy status.</div>
+    <div class="field-row">
+      <div class="field"><label>First Name *</label><input id="j-fname" placeholder="First name"/></div>
+      <div class="field"><label>Last Name *</label><input id="j-lname" placeholder="Last name"/></div>
+    </div>
+    <div class="field"><label>Email Address *</label><input id="j-email" type="email" placeholder="your@email.com"/></div>
+    <div class="field"><label>Phone Number *</label><input id="j-phone" placeholder="+233 ..."/></div>
+    <div class="field"><label>Position Applying For *</label>
+      <select id="j-pos">
+        <option value="">— Select position —</option>
+        <option>Mathematics Teacher</option>
+        <option>English Language Teacher</option>
+        <option>Science Teacher</option>
+        <option>Social Studies Teacher</option>
+        <option>ICT Teacher</option>
+        <option>French Teacher</option>
+        <option>Religious & Moral Education Teacher</option>
+        <option>Physical Education Teacher</option>
+        <option>Kindergarten Teacher</option>
+        <option>Nursery / Creche Teacher</option>
+        <option>School Librarian</option>
+        <option>Administrative Staff</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Highest Qualification *</label>
+        <select id="j-qual">
+          <option value="">— Select —</option>
+          <option>WASSCE / SSCE</option>
+          <option>Diploma in Education</option>
+          <option>B.Ed.</option>
+          <option>B.A. / B.Sc.</option>
+          <option>PGDE</option>
+          <option>Masters Degree</option>
+          <option>PhD</option>
+        </select>
+      </div>
+      <div class="field"><label>Years of Experience</label>
+        <select id="j-exp">
+          <option>Fresh Graduate / No Experience</option>
+          <option>1 – 2 years</option>
+          <option>3 – 5 years</option>
+          <option>6 – 10 years</option>
+          <option>10+ years</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Upload CV / Resume *</label>
+      <div class="upload-zone" onclick="document.getElementById('j-cv').click()">
+        <div class="uz-icon">📄</div>
+        <p>Click to upload your CV</p>
+        <span>PDF or DOCX — max 5MB</span>
+      </div>
+      <input type="file" id="j-cv" accept=".pdf,.doc,.docx" style="display:none" onchange="showChip('j-cv','cv-chip')"/>
+      <div id="cv-chip" class="file-chip" style="display:none">
+        <span class="fc-icon">📄</span>
+        <span class="fc-name" id="cv-chip-name"></span>
+        <span class="fc-rm" onclick="removeChip('j-cv','cv-chip')">✕</span>
+      </div>
+    </div>
+    <div class="field"><label>Upload Academic Certificates</label>
+      <div class="upload-zone" onclick="document.getElementById('j-cert').click()">
+        <div class="uz-icon">🎓</div>
+        <p>Click to upload certificates</p>
+        <span>PDF, JPG, PNG — max 10MB</span>
+      </div>
+      <input type="file" id="j-cert" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="showChip('j-cert','cert-chip')"/>
+      <div id="cert-chip" class="file-chip" style="display:none">
+        <span class="fc-icon">🎓</span>
+        <span class="fc-name" id="cert-chip-name"></span>
+        <span class="fc-rm" onclick="removeChip('j-cert','cert-chip')">✕</span>
+      </div>
+    </div>
+    <div class="field"><label>Cover Letter / Message</label><textarea id="j-cover" placeholder="Tell us about yourself and why you want to join New Era Christian Academy…"></textarea></div>
+    <button class="btn btn-gold btn-block" onclick="submitJob()">Submit Application →</button>
+    <button class="btn btn-block btn-secondary" onclick="closeApply()" style="margin-top:8px;background:transparent;border:1.5px solid var(--border);color:var(--slate);padding:10px;">Cancel</button>
+  `;
+}
+function renderAdmissionForm(){
+  document.getElementById('apply-modal-header').innerHTML=`<h2>Student Admission</h2><p>New Era Christian Academy — Enrol Your Child</p>`;
+  document.getElementById('apply-modal-body').innerHTML=`
+    <div class="notice">📋 Complete this form to apply for admission. Our admissions team will review and contact you within 3–5 working days.</div>
+    <div class="field-row">
+      <div class="field"><label>Child's First Name *</label><input id="a-fname" placeholder="First name"/></div>
+      <div class="field"><label>Child's Last Name *</label><input id="a-lname" placeholder="Last name"/></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Date of Birth *</label><input id="a-dob" type="date"/></div>
+      <div class="field"><label>Gender *</label>
+        <select id="a-gender"><option value="">— Select —</option><option>Male</option><option>Female</option></select>
+      </div>
+    </div>
+    <div class="field"><label>Level Applying For *</label>
+      <select id="a-level">
+        <option value="">— Select —</option>
+        <option>Creche</option><option>Nursery</option><option>Kindergarten 1</option><option>Kindergarten 2</option>
+        <option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option>
+        <option>Primary 5</option><option>Primary 6</option>
+      </select>
+    </div>
+    <div class="field"><label>Parent / Guardian Name *</label><input id="a-parent" placeholder="Full name"/></div>
+    <div class="field-row">
+      <div class="field"><label>Phone Number *</label><input id="a-phone" placeholder="+233 ..."/></div>
+      <div class="field"><label>Email Address</label><input id="a-email" type="email" placeholder="optional"/></div>
+    </div>
+    <div class="field"><label>Previous School (if any)</label><input id="a-prev" placeholder="Name of previous school"/></div>
+    <div class="field"><label>Upload Child's Birth Certificate</label>
+      <div class="upload-zone" onclick="document.getElementById('a-bc').click()">
+        <div class="uz-icon">📜</div><p>Click to upload birth certificate</p><span>PDF, JPG, PNG</span>
+      </div>
+      <input type="file" id="a-bc" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="showChip('a-bc','bc-chip')"/>
+      <div id="bc-chip" class="file-chip" style="display:none">
+        <span class="fc-icon">📜</span>
+        <span class="fc-name" id="bc-chip-name"></span>
+        <span class="fc-rm" onclick="removeChip('a-bc','bc-chip')">✕</span>
+      </div>
+    </div>
+    <div class="field"><label>Additional Notes</label><textarea id="a-notes" placeholder="Any special needs, medical conditions, or additional information…"></textarea></div>
+    <button class="btn btn-gold btn-block" onclick="submitAdmission()">Submit Admission Application →</button>
+    <button class="btn btn-block" onclick="closeApply()" style="margin-top:8px;background:transparent;border:1.5px solid var(--border);color:var(--slate);padding:10px;">Cancel</button>
+  `;
+}
+
+// ── File chips ──
+function showChip(inputId, chipId){
+  const f = document.getElementById(inputId).files[0];
+  if(!f) return;
+  document.getElementById(chipId).style.display='flex';
+  document.getElementById(chipId+'-name').textContent = f.name + ' ('+Math.round(f.size/1024)+' KB)';
+}
+function removeChip(inputId, chipId){
+  document.getElementById(inputId).value='';
+  document.getElementById(chipId).style.display='none';
+}
+
+// ── Web3Forms access key ──
+const W3F_KEY = 'd655f929-8fb5-429d-95f4-2605972cfca6';
+
+// ── Send email via Web3Forms ──
+async function sendEmail(subject, messageHTML){
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        access_key: W3F_KEY,
+        subject: subject,
+        message: messageHTML,
+        from_name: 'NECA Portal',
+        email: 'bfosu1323@gmail.com'
+      })
+    });
+    const data = await res.json();
+    return data.success;
+  } catch(e) {
+    console.error('Email send error:', e);
+    return false;
+  }
+}
+
+// ── Submit job ──
+async function submitJob(){
+  const fname=document.getElementById('j-fname').value.trim();
+  const lname=document.getElementById('j-lname').value.trim();
+  const email=document.getElementById('j-email').value.trim();
+  const phone=document.getElementById('j-phone').value.trim();
+  const pos=document.getElementById('j-pos').value;
+  const qual=document.getElementById('j-qual').value;
+  const exp=document.getElementById('j-exp').value;
+  const cover=document.getElementById('j-cover').value;
+  const cvFile=document.getElementById('j-cv').files[0]?.name||'Not uploaded';
+  const certFile=document.getElementById('j-cert').files[0]?.name||'Not uploaded';
+  if(!fname||!lname||!email||!phone||!pos||!qual){alert('Please fill in all required fields.');return;}
+
+  // Show loading state
+  const btn = document.querySelector('#apply-modal-body .btn-gold');
+  if(btn){btn.textContent='Sending…';btn.disabled=true;}
+
+  const ref='JOB-'+Math.floor(10000+Math.random()*90000);
+  const now=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+  // Build email message
+  const subject = `[NECA Job Application] ${fname} ${lname} — ${pos}`;
+  const message = `
+NEW JOB APPLICATION RECEIVED — New Era Christian Academy Portal
+================================================================
+Reference:     ${ref}
+Submitted:     ${now}
+
+APPLICANT DETAILS
+-----------------
+Full Name:     ${fname} ${lname}
+Email:         ${email}
+Phone:         ${phone}
+
+APPLICATION DETAILS
+-------------------
+Position:      ${pos}
+Qualification: ${qual}
+Experience:    ${exp}
+CV File:       ${cvFile}
+Certificates:  ${certFile}
+
+COVER LETTER / MESSAGE
+----------------------
+${cover || '(No cover letter provided)'}
+
+================================================================
+Please log in to the NECA Admin Portal to update the application status.
+Contact: +233 557 809 424
+  `;
+
+  const sent = await sendEmail(subject, message);
+
+  applications.push({
+    ref, name:`${fname} ${lname}`, email, phone,
+    position:pos, qualification:qual, experience:exp,
+    cv:cvFile, cert:certFile, cover,
+    time:now, status:'Pending Review', type:'job'
+  });
+
+  document.getElementById('apply-modal-body').innerHTML=`
+    <div class="success-notice">
+      <div class="sn-icon">✅</div>
+      <h3>Application Submitted!</h3>
+      <p>Thank you, <strong>${fname}</strong>! Your job application for <strong>${pos}</strong> has been received and sent to the school administration.<br/><br/>Our HR team will review your application and contact you at <strong>${email}</strong> within <strong>5–10 working days</strong> regarding vacancy status.</p>
+      <div class="ref-pill">${ref}</div>
+      ${sent?'<p style="font-size:12px;color:#065F46;margin-top:10px;">📧 Email notification sent to the administrator.</p>':'<p style="font-size:12px;color:#92400E;margin-top:10px;">⚠️ Your application was saved. Email notification may be delayed.</p>'}
+    </div>
+    <button class="btn btn-gold btn-block" onclick="closeApply()">Close</button>
+    <button class="btn btn-block" onclick="openJobApply()" style="margin-top:8px;background:var(--light);color:var(--slate);padding:10px;">Submit Another Application</button>
+  `;
+}
+
+// ── Submit admission ──
+async function submitAdmission(){
+  const fname=document.getElementById('a-fname').value.trim();
+  const lname=document.getElementById('a-lname').value.trim();
+  const parent=document.getElementById('a-parent').value.trim();
+  const phone=document.getElementById('a-phone').value.trim();
+  const level=document.getElementById('a-level').value;
+  const dob=document.getElementById('a-dob').value;
+  const gender=document.getElementById('a-gender').value;
+  const parentEmail=document.getElementById('a-email').value.trim();
+  const prevSchool=document.getElementById('a-prev').value.trim()||'—';
+  const notes=document.getElementById('a-notes').value.trim();
+  const bcFile=document.getElementById('a-bc').files[0]?.name||'Not uploaded';
+  if(!fname||!lname||!parent||!phone||!level){alert('Please fill in all required fields.');return;}
+
+  // Show loading state
+  const btn = document.querySelector('#apply-modal-body .btn-gold');
+  if(btn){btn.textContent='Sending…';btn.disabled=true;}
+
+  const ref='ADM-'+Math.floor(10000+Math.random()*90000);
+  const now=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+  // Build email message
+  const subject = `[NECA Admission] ${fname} ${lname} — ${level}`;
+  const message = `
+NEW ADMISSION APPLICATION — New Era Christian Academy Portal
+=============================================================
+Reference:       ${ref}
+Submitted:       ${now}
+
+CHILD'S DETAILS
+---------------
+Full Name:       ${fname} ${lname}
+Date of Birth:   ${dob||'Not provided'}
+Gender:          ${gender||'Not provided'}
+Level Applying:  ${level}
+Previous School: ${prevSchool}
+
+PARENT / GUARDIAN DETAILS
+--------------------------
+Name:            ${parent}
+Phone:           ${phone}
+Email:           ${parentEmail||'Not provided'}
+
+DOCUMENTS
+---------
+Birth Certificate: ${bcFile}
+
+ADDITIONAL NOTES
+----------------
+${notes||'(No additional notes)'}
+
+=============================================================
+Please log in to the NECA Admin Portal to update admission status.
+Contact: +233 557 809 424
+  `;
+
+  const sent = await sendEmail(subject, message);
+
+  admissions.push({
+    ref, childName:`${fname} ${lname}`, parent, phone,
+    email:parentEmail, level, gender, prevSchool,
+    time:now, status:'Pending Review'
+  });
+
+  document.getElementById('apply-modal-body').innerHTML=`
+    <div class="success-notice">
+      <div class="sn-icon">🎒</div>
+      <h3>Application Received!</h3>
+      <p>Thank you, <strong>${parent}</strong>! The admission application for <strong>${fname} ${lname}</strong> (${level}) has been submitted successfully and the administration has been notified.<br/><br/>Our admissions team will contact you at <strong>${phone}</strong> within <strong>3–5 working days</strong>.</p>
+      <div class="ref-pill">${ref}</div>
+      ${sent?'<p style="font-size:12px;color:#065F46;margin-top:10px;">📧 Email notification sent to the administrator.</p>':'<p style="font-size:12px;color:#92400E;margin-top:10px;">⚠️ Your application was saved. Email notification may be delayed.</p>'}
+    </div>
+    <button class="btn btn-gold btn-block" onclick="closeApply()">Close</button>
+  `;
+}
+
+// ══ DASHBOARD ══
+function openDashboard(){
+  document.getElementById('public-site').style.display='none';
+  document.getElementById('dash-overlay').classList.add('open');
+  document.getElementById('d-uname').textContent = currentUser;
+  const labels={parent:'Parent',teacher:'Teacher',worker:'Worker',admin:'Administrator'};
+  document.getElementById('d-urole').textContent = labels[currentRole]||currentRole;
+  buildSidebar();
+  buildPanels();
+  activatePanel(currentRole==='admin'?'admin-home':'user-home');
+}
+
+function buildSidebar(){
+  const sb = document.getElementById('dash-sidebar');
+  const adminMenu = `
+    <div class="sidebar-label">Overview</div>
+    <div class="sidebar-section">
+      <div class="sidebar-item active" onclick="activatePanel('admin-home')"><span class="si-icon">🏠</span>Dashboard</div>
+      <div class="sidebar-item" onclick="activatePanel('admin-jobs')"><span class="si-icon">💼</span>Job Applications<span class="sidebar-badge" id="jobs-badge">0</span></div>
+      <div class="sidebar-item" onclick="activatePanel('admin-admissions')"><span class="si-icon">🎒</span>Admissions<span class="sidebar-badge" id="adm-badge">0</span></div>
+    </div>
+    <div class="sidebar-label">Management</div>
+    <div class="sidebar-section">
+      <div class="sidebar-item" onclick="activatePanel('admin-staff')"><span class="si-icon">👩‍🏫</span>Staff</div>
+      <div class="sidebar-item" onclick="activatePanel('admin-students')"><span class="si-icon">📚</span>Students</div>
+      <div class="sidebar-item" onclick="activatePanel('admin-notices')"><span class="si-icon">📢</span>Notices</div>
+    </div>
+  `;
+  const userMenu = `
+    <div class="sidebar-label">My Portal</div>
+    <div class="sidebar-section">
+      <div class="sidebar-item active" onclick="activatePanel('user-home')"><span class="si-icon">🏠</span>Home</div>
+      ${currentRole==='parent'?`<div class="sidebar-item" onclick="activatePanel('user-child')"><span class="si-icon">👧</span>My Child</div>`:''}
+      <div class="sidebar-item" onclick="activatePanel('user-notices')"><span class="si-icon">📢</span>Notices</div>
+      <div class="sidebar-item" onclick="activatePanel('user-docs')"><span class="si-icon">📎</span>Submit Document</div>
+    </div>
+  `;
+  sb.innerHTML = currentRole==='admin' ? adminMenu : userMenu;
+  updateBadges();
+}
+
+function updateBadges(){
+  const jb=document.getElementById('jobs-badge');
+  const ab=document.getElementById('adm-badge');
+  if(jb) jb.textContent=applications.filter(a=>a.status==='Pending Review').length;
+  if(ab) ab.textContent=admissions.filter(a=>a.status==='Pending Review').length;
+}
+
+function activatePanel(id){
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  const clicked = [...document.querySelectorAll('.sidebar-item')].find(i=>i.getAttribute('onclick')?.includes(id));
+  if(clicked) clicked.classList.add('active');
+  document.querySelectorAll('.dash-panel').forEach(p=>p.classList.remove('active'));
+  const panel = document.getElementById('panel-'+id);
+  if(panel){panel.classList.add('active'); refreshPanel(id);}
+}
+
+function buildPanels(){
+  const dc = document.getElementById('dash-content');
+  dc.innerHTML=`
+    <!-- ADMIN HOME -->
+    <div class="dash-panel ${currentRole==='admin'?'active':''}" id="panel-admin-home">
+      <p class="panel-title">Good day, ${currentUser} 👋</p>
+      <p class="panel-sub">Here's an overview of school activities.</p>
+      <div class="stat-row" id="admin-stats"></div>
+      <div class="notice" id="admin-notice-box"></div>
+    </div>
+
+    <!-- ADMIN JOBS -->
+    <div class="dash-panel" id="panel-admin-jobs">
+      <p class="panel-title">Job Applications</p>
+      <p class="panel-sub">Review all teaching and staff applications submitted through the portal.</p>
+      <div id="jobs-table-wrap"></div>
+    </div>
+
+    <!-- ADMIN ADMISSIONS -->
+    <div class="dash-panel" id="panel-admin-admissions">
+      <p class="panel-title">Student Admissions</p>
+      <p class="panel-sub">Review all student admission applications.</p>
+      <div id="admissions-table-wrap"></div>
+    </div>
+
+    <!-- ADMIN STAFF -->
+    <div class="dash-panel" id="panel-admin-staff">
+      <p class="panel-title">Staff Directory</p>
+      <p class="panel-sub">Current teaching and non-teaching staff.</p>
+      <div class="notice">👩‍🏫 Staff records will appear here once integrated with the school's HR system.</div>
+    </div>
+
+    <!-- ADMIN STUDENTS -->
+    <div class="dash-panel" id="panel-admin-students">
+      <p class="panel-title">Student Records</p>
+      <p class="panel-sub">Enrolled students across all levels.</p>
+      <div class="notice">📚 Student records will appear here once connected to the school database.</div>
+    </div>
+
+    <!-- ADMIN NOTICES -->
+    <div class="dash-panel" id="panel-admin-notices">
+      <p class="panel-title">School Notices</p>
+      <p class="panel-sub">Post announcements visible to all portal users.</p>
+      <div class="app-card">
+        <h3>Post New Notice</h3>
+        <div class="field"><label>Notice Title</label><input id="notice-title" placeholder="e.g. Mid-Term Break Announcement"/></div>
+        <div class="field"><label>Notice Body</label><textarea id="notice-body" placeholder="Write the full notice here…"></textarea></div>
+        <button class="btn btn-gold" onclick="postNotice()">Post Notice</button>
+      </div>
+      <div id="notices-list"></div>
+    </div>
+
+    <!-- USER HOME -->
+    <div class="dash-panel ${currentRole!=='admin'?'active':''}" id="panel-user-home">
+      <p class="panel-title">Welcome, ${currentUser} 👋</p>
+      <p class="panel-sub">${currentRole==='parent'?'Stay up to date with your child\'s school journey.':'Access your staff resources and school updates.'}</p>
+      <div class="info-grid">
+        <div class="info-tile"><h4>Role</h4><div class="it-val">${currentRole.charAt(0).toUpperCase()+currentRole.slice(1)}</div><div class="it-sub">New Era Christian Academy</div></div>
+        <div class="info-tile"><h4>Academic Year</h4><div class="it-val">2025/26</div><div class="it-sub">Term 1 in progress</div></div>
+        <div class="info-tile"><h4>School Status</h4><div class="it-val" style="color:var(--green);">Open</div><div class="it-sub">Mon–Fri · 7:00am – 3:00pm</div></div>
+        <div class="info-tile"><h4>Next Holiday</h4><div class="it-val">Aug 15</div><div class="it-sub">Mid-Term Break</div></div>
+      </div>
+      <div class="notice" style="margin-top:20px;">📢 <strong>From the Headteacher:</strong> Welcome to the new academic year! We look forward to a productive and enriching term. May God guide our learning. — Mrs. Asante</div>
+    </div>
+
+    <!-- USER CHILD -->
+    <div class="dash-panel" id="panel-user-child">
+      <p class="panel-title">My Child's Progress</p>
+      <p class="panel-sub">Academic overview for the current term.</p>
+      <div class="info-grid">
+        <div class="info-tile"><h4>Student Name</h4><div class="it-val" style="font-size:18px;">Kwame Mensah</div><div class="it-sub">JHS 2 · Roll No. 2045</div></div>
+        <div class="info-tile"><h4>Attendance</h4><div class="it-val" style="color:var(--green);">94%</div><div class="it-sub">Present 47 / 50 days</div></div>
+        <div class="info-tile"><h4>Current Position</h4><div class="it-val">3rd</div><div class="it-sub">Out of 38 students</div></div>
+        <div class="info-tile"><h4>Term Average</h4><div class="it-val">82%</div><div class="it-sub">B+ Grade</div></div>
+      </div>
+      <div style="margin-top:24px;">
+        <table class="data-table">
+          <thead><tr><th>Subject</th><th>Score</th><th>Grade</th><th>Remark</th></tr></thead>
+          <tbody>
+            <tr><td>Mathematics</td><td>88</td><td><span class="tag tag-green">A</span></td><td>Excellent</td></tr>
+            <tr><td>English Language</td><td>79</td><td><span class="tag tag-blue">B</span></td><td>Good</td></tr>
+            <tr><td>Integrated Science</td><td>85</td><td><span class="tag tag-green">A</span></td><td>Very Good</td></tr>
+            <tr><td>Social Studies</td><td>76</td><td><span class="tag tag-blue">B</span></td><td>Good</td></tr>
+            <tr><td>RME</td><td>90</td><td><span class="tag tag-green">A</span></td><td>Excellent</td></tr>
+            <tr><td>French</td><td>72</td><td><span class="tag tag-gold">C</span></td><td>Satisfactory</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USER NOTICES -->
+    <div class="dash-panel" id="panel-user-notices">
+      <p class="panel-title">School Notices</p>
+      <p class="panel-sub">Announcements from the school administration.</p>
+      <div id="user-notices-list">
+        <div class="notice">📢 <strong>Term 1 Begins:</strong> The new academic year starts Monday 7th January 2025. All students should report by 7:00am.</div>
+        <div class="notice" style="margin-top:12px;">📢 <strong>School Fees:</strong> Term 1 school fees are due by 31st January 2025. Please contact the bursar for payment plans.</div>
+      </div>
+    </div>
+
+    <!-- USER DOCS -->
+    <div class="dash-panel" id="panel-user-docs">
+      <p class="panel-title">Submit a Document</p>
+      <p class="panel-sub">Upload forms, medical notes, or any documents for the administration.</p>
+      <div class="app-card">
+        <h3>Document Submission</h3>
+        <div class="field"><label>Purpose *</label>
+          <select id="doc-purpose">
+            <option value="">— Select —</option>
+            <option>Medical Certificate</option>
+            <option>Leave of Absence</option>
+            <option>Fee Payment Evidence</option>
+            <option>Feedback / Complaint</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Upload File *</label>
+          <div class="upload-zone" onclick="document.getElementById('doc-file').click()">
+            <div class="uz-icon">📁</div><p>Click to upload document</p><span>PDF, DOC, JPG, PNG</span>
+          </div>
+          <input type="file" id="doc-file" accept=".pdf,.doc,.docx,.jpg,.png" style="display:none" onchange="showChip('doc-file','doc-chip')"/>
+          <div id="doc-chip" class="file-chip" style="display:none">
+            <span class="fc-icon">📄</span>
+            <span class="fc-name" id="doc-chip-name"></span>
+            <span class="fc-rm" onclick="removeChip('doc-file','doc-chip')">✕</span>
+          </div>
+        </div>
+        <div class="field"><label>Note to Admin</label><textarea id="doc-note" placeholder="Optional message…"></textarea></div>
+        <button class="btn btn-gold" onclick="submitDoc()">Submit Document →</button>
+      </div>
+      <div id="doc-success"></div>
+    </div>
+  `;
+  refreshPanel(currentRole==='admin'?'admin-home':'user-home');
+}
+
+function refreshPanel(id){
+  if(id==='admin-home') refreshAdminHome();
+  if(id==='admin-jobs') refreshJobsTable();
+  if(id==='admin-admissions') refreshAdmissionsTable();
+  if(id==='admin-notices') refreshNoticesList();
+  updateBadges();
+}
+
+function refreshAdminHome(){
+  const s=document.getElementById('admin-stats');
+  if(!s) return;
+  s.innerHTML=`
+    <div class="stat-card"><div class="sc-num">${applications.length}</div><div class="sc-lbl">Job Applications</div></div>
+    <div class="stat-card"><div class="sc-num">${admissions.length}</div><div class="sc-lbl">Admission Requests</div></div>
+    <div class="stat-card"><div class="sc-num">1,200</div><div class="sc-lbl">Enrolled Students</div></div>
+    <div class="stat-card"><div class="sc-num">85</div><div class="sc-lbl">Total Staff</div></div>
+  `;
+  const nb=document.getElementById('admin-notice-box');
+  if(nb){
+    const pending=applications.filter(a=>a.status==='Pending Review').length+admissions.filter(a=>a.status==='Pending Review').length;
+    nb.innerHTML=pending>0
+      ?`📋 You have <strong>${pending} pending item(s)</strong> requiring review. Check Job Applications and Admissions panels.`
+      :`✅ All applications have been reviewed. No pending items.`;
+  }
+}
+
+function refreshJobsTable(){
+  const w=document.getElementById('jobs-table-wrap'); if(!w) return;
+  if(!applications.length){w.innerHTML='<div class="notice">No job applications received yet.</div>';return;}
+  w.innerHTML=`<table class="data-table">
+    <thead><tr><th>Ref</th><th>Name</th><th>Position</th><th>Qualification</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${applications.map((a,i)=>`
+      <tr>
+        <td><code>${a.ref}</code></td>
+        <td><strong>${a.name}</strong><br/><span style="font-size:11px;color:var(--muted)">${a.email}</span></td>
+        <td>${a.position}</td>
+        <td>${a.qualification}</td>
+        <td style="font-size:12px">${a.time}</td>
+        <td><span class="tag ${a.status==='Vacancy Available'?'tag-green':a.status==='No Vacancy'?'tag-red':'tag-gold'}">${a.status}</span></td>
+        <td>
+          <button class="btn btn-sm" style="background:#D1FAE5;color:#065F46;border:none;cursor:pointer;margin-right:4px;" onclick="updateAppStatus(${i},'job','Vacancy Available')">✓ Vacancy</button>
+          <button class="btn btn-sm" style="background:#FEE2E2;color:#991B1B;border:none;cursor:pointer;" onclick="updateAppStatus(${i},'job','No Vacancy')">✕ No Vacancy</button>
+        </td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function refreshAdmissionsTable(){
+  const w=document.getElementById('admissions-table-wrap'); if(!w) return;
+  if(!admissions.length){w.innerHTML='<div class="notice">No admission applications received yet.</div>';return;}
+  w.innerHTML=`<table class="data-table">
+    <thead><tr><th>Ref</th><th>Child's Name</th><th>Level</th><th>Parent</th><th>Phone</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${admissions.map((a,i)=>`
+      <tr>
+        <td><code>${a.ref}</code></td>
+        <td><strong>${a.childName}</strong></td>
+        <td>${a.level}</td>
+        <td>${a.parent}</td>
+        <td>${a.phone}</td>
+        <td style="font-size:12px">${a.time}</td>
+        <td><span class="tag ${a.status==='Admitted'?'tag-green':a.status==='Rejected'?'tag-red':'tag-gold'}">${a.status}</span></td>
+        <td>
+          <button class="btn btn-sm" style="background:#D1FAE5;color:#065F46;border:none;cursor:pointer;margin-right:4px;" onclick="updateAppStatus(${i},'adm','Admitted')">✓ Admit</button>
+          <button class="btn btn-sm" style="background:#FEE2E2;color:#991B1B;border:none;cursor:pointer;" onclick="updateAppStatus(${i},'adm','Rejected')">✕ Reject</button>
+        </td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function updateAppStatus(i,type,status){
+  if(type==='job') applications[i].status=status;
+  else admissions[i].status=status;
+  refreshJobsTable(); refreshAdmissionsTable(); refreshAdminHome(); updateBadges();
+}
+
+const schoolNotices=[];
+function postNotice(){
+  const t=document.getElementById('notice-title').value.trim();
+  const b=document.getElementById('notice-body').value.trim();
+  if(!t||!b){alert('Please fill in title and body.');return;}
+  schoolNotices.unshift({title:t,body:b,time:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});
+  document.getElementById('notice-title').value='';
+  document.getElementById('notice-body').value='';
+  refreshNoticesList();
+}
+function refreshNoticesList(){
+  const el=document.getElementById('notices-list'); if(!el) return;
+  el.innerHTML=schoolNotices.map(n=>`
+    <div class="app-card" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:16px;">${n.title}</h3>
+        <span style="font-size:11px;color:var(--muted);">${n.time}</span>
+      </div>
+      <p style="font-size:13px;color:var(--slate);line-height:1.7;">${n.body}</p>
+    </div>`).join('')||'<div class="notice" style="margin-top:16px;">No notices posted yet.</div>';
+}
+
+function submitDoc(){
+  const purpose=document.getElementById('doc-purpose').value;
+  const file=document.getElementById('doc-file').files[0];
+  if(!purpose){alert('Please select a purpose.');return;}
+  if(!file){alert('Please upload a document.');return;}
+  const ref='DOC-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('doc-success').innerHTML=`
+    <div class="success-notice">
+      <div class="sn-icon">✅</div>
+      <h3>Document Submitted!</h3>
+      <p>Your document has been received by the administration. You will be contacted once it has been reviewed.</p>
+      <div class="ref-pill">${ref}</div>
+    </div>`;
+  removeChip('doc-file','doc-chip');
+  document.getElementById('doc-note').value='';
+  document.getElementById('doc-purpose').value='';
+}
+
+// ── Enter key support ──
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('portal-overlay').classList.contains('open')) doLogin();
+});
+</script>
+</body>
+</html>
